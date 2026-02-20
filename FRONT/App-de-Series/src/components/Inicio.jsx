@@ -1,188 +1,42 @@
-import React, { useState, useEffect, useRef } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
-
+import React from "react";
+import { useInicio } from "../hooks/useInicio";
 import "../style/Inicio.css"; 
 import Footer from "./Footer";
 
-// URL base
-const API_URL = import.meta.env.MODE === 'production'
-    ? 'https://app-de-series-estilo-netflix.onrender.com'
-    : 'http://localhost:3000';
-
 const Inicio = () => {
-    const [contenido, setContenido] = useState([]);
-    const [destacada, setDestacada] = useState(null);
-    const [miLista, setMiLista] = useState([]);
-    const [mostrarIntro, setMostrarIntro] = useState(true);
-    const [mostrarTrailer, setMostrarTrailer] = useState(false);
-    const [perfilNombre, setPerfilNombre] = useState("");
-    const navigate = useNavigate();
-    const location = useLocation();
-
-    // Referencias para los carruseles
-    const listaRef = useRef(null);
-    const peliculasRef = useRef(null);
-    const seriesRef = useRef(null);
-
-    // Obtener término de búsqueda de la URL
-    const query = new URLSearchParams(location.search);
-    const busqueda = query.get("q");
-
-    // Limpiar destacada cuando se busca algo para tener una vista limpia
-    useEffect(() => {
-        if (busqueda) {
-            setDestacada(null);
-            setMostrarTrailer(false);
-        }
-    }, [busqueda]);
-
-    useEffect(() => {
-        window.scrollTo(0, 0);
-        console.log("Inicio montado. Verificando perfil...");
-        const perfilStorage = localStorage.getItem("perfilSeleccionado");
-
-        // Protección: Si no hay perfil seleccionado, redirigir a la selección de perfiles
-        if (!perfilStorage) {
-            navigate("/perfil");
-            return;
-        }
-        
-        const perfil = JSON.parse(perfilStorage);
-        setPerfilNombre(perfil.nombre);
-
-        // Temporizador para la animación de bienvenida (3 segundos)
-        const timer = setTimeout(() => {
-            setMostrarIntro(false);
-        }, 3000);
-
-        const fetchContenido = async () => {
-            try {
-                const response = await fetch(`${API_URL}/contenido`);
-                if (response.ok) {
-                    const data = await response.json();
-                    const arrayData = Array.isArray(data) ? data : [];
-                    setContenido(arrayData);
-                    
-                    // Seleccionar una película aleatoria al inicio
-                    if (arrayData.length > 0 && !busqueda) {
-                        const random = arrayData[Math.floor(Math.random() * arrayData.length)];
-                        setDestacada(random);
-                    }
-                }
-            } catch (error) {
-                console.error("Error fetching contenido:", error);
-            }
-        };
-
-        const fetchMiLista = async () => {
-            try {
-                const response = await fetch(`${API_URL}/perfil/${perfil.id}/lista`);
-                if (response.ok) {
-                    const data = await response.json();
-                    setMiLista(Array.isArray(data) ? data : []);
-                }
-            } catch (error) {
-                console.error("Error fetching mi lista:", error);
-            }
-        };
-
-        fetchContenido();
-        fetchMiLista();
-        return () => clearTimeout(timer);
-    }, []);
+    const {
+        contenido,
+        destacada,
+        setDestacada,
+        miLista,
+        mostrarIntro,
+        mostrarTrailer,
+        setMostrarTrailer,
+        mostrarInfo,
+        setMostrarInfo,
+        perfilNombre,
+        busqueda,
+        listaRef,
+        peliculasRef,
+        seriesRef,
+        agregarAMiLista,
+        handleSeleccionBusqueda,
+        getEmbedUrl,
+        getImageUrl,
+        handleScroll
+    } = useInicio();
 
     const peliculas = contenido.filter(item => item.tipo === "pelicula");
     const series = contenido.filter(item => item.tipo === "serie");
-
-    const agregarAMiLista = async () => {
-        // Recuperamos el objeto del perfil guardado en localStorage
-        const perfilStorage = localStorage.getItem("perfilSeleccionado");
-        let perfilId = null;
-
-        if (perfilStorage) {
-            const perfil = JSON.parse(perfilStorage);
-            perfilId = perfil.id;
-        }
-        
-        if (!destacada || !perfilId) {
-            alert("Debes seleccionar un perfil primero.");
-            return;
-        }
-
-        try {
-            const response = await fetch(`${API_URL}/perfil/${perfilId}/lista`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ contenidoId: destacada.id })
-            });
-            
-            if (response.ok) {
-                alert("¡Agregado a Mi Lista!");
-                if (!miLista.some(item => item.id === destacada.id)) {
-                    setMiLista([...miLista, destacada]);
-                }
-            } else {
-                const data = await response.json();
-                alert(`Error: ${data.error}`);
-            }
-        } catch (error) {
-            console.error("Error al agregar a la lista:", error);
-        }
-    };
 
     // Filtrar contenido si hay búsqueda
     const resultadosBusqueda = busqueda 
         ? contenido.filter(item => item.nombre.toLowerCase().includes(busqueda.toLowerCase()))
         : [];
 
-    const handleSeleccionBusqueda = (item) => {
-        setDestacada(item);
-        navigate("/inicio"); // Limpiar la búsqueda de la URL para salir del modo búsqueda
-        window.scrollTo({ top: 0, behavior: "smooth" }); // Ir al banner con la película seleccionada
-    };
-
-    // Función para convertir URL de YouTube normal a Embed
-    const getEmbedUrl = (url) => {
-        if (!url) return "";
-        if (url.includes("youtube.com/watch?v=")) {
-            const videoId = url.split("v=")[1].split("&")[0];
-            return `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-        }
-        return url;
-    };
-
-    // Función para asegurar que la URL de la imagen sea absoluta
-    const getImageUrl = (imagen) => {
-        if (!imagen) return "";
-        if (imagen.startsWith("http")) return imagen;
-        // Si es relativa, agregar dominio del backend
-        let url = imagen.startsWith("/") ? imagen : `/${imagen}`;
-        if (!url.startsWith("/images/")) url = `/images${url}`;
-        return `${API_URL}${url}`;
-    };
-
-    // Función para scrollear los carruseles
-    const handleScroll = (ref, direction) => {
-        if (ref.current) {
-            const { current } = ref;
-            const scrollAmount = window.innerWidth - 100; // Desplaza casi el ancho de la pantalla
-            if (direction === 'left') {
-                current.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-            } else {
-                current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-            }
-        }
-    };
-
     // Componente Banner reutilizable para poder cambiarlo de lugar
-    const Banner = (
-        <aside 
-            id="banner-destacado"
-            className="background--banner" 
-            style={{ 
-                backgroundImage: destacada ? `url(${getImageUrl(destacada.imagen)})` : "none"
-            }}
-        >
+    const Banner = () => (
+        <aside id="banner-destacado" className="background--banner">
             <div className="banner">
                 <div className="imagotipo">
                     <div className="imagotipo--info">
@@ -196,13 +50,20 @@ const Inicio = () => {
                                 )}
                                 <div className="botones-banner">
                                     <button className="boton-play" onClick={() => setMostrarTrailer(true)}>⏵ Reproducir</button>
-                                    <button className="boton-info">ⓘ Más Información</button>
+                                    <button className="boton-info" onClick={() => setMostrarInfo(true)}>ⓘ Más Información</button>
                                 </div>
                                 <button className="boton-lista" onClick={agregarAMiLista}>+ Mi Lista</button>
                             </>
                         )}
                     </div>
                 </div>
+
+                {/* Columna derecha — póster */}
+                {destacada && (
+                    <div className="banner-poster">
+                        <img src={getImageUrl(destacada.imagen)} alt={destacada.nombre} />
+                    </div>
+                )}
             </div>
         </aside>
     );
@@ -230,6 +91,21 @@ const Inicio = () => {
                 </div>
             )}
 
+            {/* Modal de Información */}
+            {mostrarInfo && destacada && (
+                <div className="info-overlay" onClick={() => setMostrarInfo(false)}>
+                    <div className="info-container" onClick={(e) => e.stopPropagation()}>
+                        <button className="close-info" onClick={() => setMostrarInfo(false)}>✕</button>
+                        <h2 className="info-titulo">{destacada.nombre}</h2>
+                        <div className="info-meta">
+                            <span className="info-anio">{destacada.fecha_estreno?.split('-')[0]}</span>
+                            <span className="info-tipo">{destacada.tipo === 'pelicula' ? 'Película' : 'Serie'}</span>
+                        </div>
+                        <p className="info-descripcion">{destacada.descripcion}</p>
+                    </div>
+                </div>
+            )}
+
             {busqueda ? (
                 <>
                     {/* Si hay búsqueda: Resultados PRIMERO */}
@@ -248,12 +124,12 @@ const Inicio = () => {
                         </section>
                     </main>
                     {/* Banner DESPUÉS para acciones */}
-                    {Banner}
+                    <Banner />
                 </>
             ) : (
                 <>
                     {/* Si NO hay búsqueda: Banner PRIMERO */}
-                    {Banner}
+                    <Banner />
                     <main className="catalogos">
                         {miLista.length > 0 && (
                             <section className="catalogos--peliculas">

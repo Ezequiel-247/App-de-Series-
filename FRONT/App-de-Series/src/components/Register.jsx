@@ -1,55 +1,19 @@
-import { useState, useContext } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { useRegister } from "../hooks/useRegister";
 import Footer from "./Footer";
-import { UserContext } from "../context/UserContext";
 import "../style/Login.css"
 
-// URL base: Si estamos en producción usa Render, si no, localhost
-const API_URL = import.meta.env.MODE === 'production'
-  ? 'https://app-de-series-estilo-netflix.onrender.com'
-  : 'http://localhost:3000';
-
 const Register = () => {
-    const navigate = useNavigate();
-    const { login } = useContext(UserContext); // Contexto para guardar usuario
-    const [nombre, setNombre] = useState("");
-    const [email, setEmail] = useState("");
-    const [contraseña, setContraseña] = useState("");
-    const [error, setError] = useState("");
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError("");
-
-        if (!nombre || !email || !contraseña) {
-        setError("Todos los campos son obligatorios");
-        return;
-        }
-
-        try {
-        const res = await fetch(`${API_URL}/usuario`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ nombre, email, contraseña }),
-        });
-
-        const data = await res.json();
-
-        if (res.status !== 201) {
-            setError(data.error || "Error en el registro");
-            return;
-        }
-
-        // Si rediriges a login, no hace falta loguearlo en el contexto aquí.
-        // login(data);
-
-        // Redirigir al login para que ingrese sus credenciales
-        navigate("/login");
-        } catch (err) {
-        console.error(err);
-        setError("Error del servidor");
-        }
-    };
+    const {
+        nombre,
+        setNombre,
+        email,
+        setEmail,
+        contraseña,
+        setContraseña,
+        error,
+        handleSubmit
+    } = useRegister();
 
     return (
         <div className="page-container">

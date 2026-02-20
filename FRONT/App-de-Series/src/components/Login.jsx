@@ -1,67 +1,19 @@
-import { useState, useContext } from "react";
-import { UserContext } from "../context/UserContext";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { useLogin } from "../hooks/useLogin";
 import Footer from "./Footer";
 import "../style/Login.css"
 
-// URL base
-const API_URL = import.meta.env.MODE === 'production'
-  ? 'https://app-de-series-estilo-netflix.onrender.com'
-  : 'http://localhost:3000';
-
 const Login = () => {
-    const { login } = useContext(UserContext);
-    const [identificador, setIdentificador] = useState("");
-    const [contraseña, setContraseña] = useState("");
-    const [error, setError] = useState("");
-    const [recordarme, setRecordarme] = useState(false);
-    const navigate = useNavigate();
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        if (!identificador || !contraseña) {
-            setError("Todos los campos son obligatorios");
-            return;
-        }
-
-        try {
-            const res = await fetch(`${API_URL}/usuario/login`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ identificador, contraseña }),
-            });
-
-            const data = await res.json();
-
-            if (!res.ok) {
-                setError(data.error || "Error en el servidor");
-                return;
-            }
-
-            login(data.usuario);
-
-            if (recordarme) localStorage.setItem("user", JSON.stringify(data.usuario));
-
-            const perfilesRes = await fetch(
-                `${API_URL}/usuario/${data.usuario.id}/perfiles`
-            );
-            const perfilesData = await perfilesRes.json();
-
-            const perfiles = Array.isArray(perfilesData)
-                ? perfilesData
-                : perfilesData.perfiles || [];
-
-            if (perfiles.length === 0) {
-                navigate("/perfil/nuevo");
-            } else {
-                navigate("/perfil");
-            }
-        } catch (err) {
-            console.error(err);
-            setError("Error en el servidor");
-        }
-    };
+    const {
+        identificador,
+        setIdentificador,
+        contraseña,
+        setContraseña,
+        error,
+        recordarme,
+        setRecordarme,
+        handleSubmit
+    } = useLogin();
 
     return (
         <div className="page-container">
