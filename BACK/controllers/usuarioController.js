@@ -7,6 +7,12 @@ const jwt = require('jsonwebtoken');
 const crearUsuario = async (req, res) => {
     try{
         const { nombre, email, contraseña } = req.body;
+
+        const usuarioExistente = await Usuario.findOne({ where: { email } });
+        if (usuarioExistente) {
+            return res.status(400).json({ error: "El email ya está registrado" });
+        }
+
         const hashedPassword = await bcrypt.hash(contraseña, 10); // 10 salt rounds
         const usuario = await Usuario.create({
             nombre,
@@ -70,12 +76,12 @@ const loginUsuario = async (req, res) => {
         });
 
         if (!usuario) {
-            return res.status(404).json({ error: "Usuario no encontrado" });
+            return res.status(401).json({ error: "Credenciales incorrectas" });
         }
 
         const contraseñaValida = await bcrypt.compare(contraseña, usuario.contraseña);
         if (!contraseñaValida) {
-            return res.status(401).json({ error: "Contraseña incorrecta" });
+            return res.status(401).json({ error: "Credenciales incorrectas" });
         }
 
         const usuarioSinPassword = usuario.toJSON();

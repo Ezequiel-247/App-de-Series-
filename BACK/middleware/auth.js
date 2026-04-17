@@ -10,7 +10,7 @@ const verifyToken = (req, res, next) => {
     try {
         // Si el token viene como "Bearer xxxxx", limpiamos el prefijo
         const tokenLimpio = token.replace("Bearer ", "");
-        const verified = jwt.verify(tokenLimpio, process.env.JWT_SECRET || 'secreto_super_seguro');
+        const verified = jwt.verify(tokenLimpio, process.env.JWT_SECRET);
         req.user = verified;
         next();
     } catch (error) {
