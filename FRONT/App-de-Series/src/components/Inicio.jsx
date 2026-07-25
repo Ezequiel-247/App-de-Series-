@@ -150,10 +150,8 @@ const Inicio = () => {
             )}
 
             {busqueda ? (
-                <>
-                    {/* Si hay búsqueda: Resultados PRIMERO */}
-                    <main className="catalogos" style={{ paddingTop: "80px", minHeight: "auto" }}>
-                        <section className="catalogos--peliculas">
+                <main className="catalogos" style={{ paddingTop: "80px", minHeight: "100vh" }}>
+                    <section className="catalogos--peliculas">
                         <h1>Resultados para: "{busqueda}"</h1>
                         <div className="resultados-grid">
                             {resultadosBusqueda.length > 0 ? resultadosBusqueda.map((item) => (
@@ -168,11 +166,8 @@ const Inicio = () => {
                                 <p style={{ padding: "20px", fontSize: "1.2rem" }}>No se encontraron títulos con ese nombre.</p>
                             )}
                         </div>
-                        </section>
-                    </main>
-                    {/* Banner DESPUÉS para acciones */}
-                    <Banner />
-                </>
+                    </section>
+                </main>
             ) : generoSeleccionado ? (
                 <main className="catalogos" style={{ paddingTop: "80px", minHeight: "auto" }}>
                     <section className="catalogos--peliculas">
