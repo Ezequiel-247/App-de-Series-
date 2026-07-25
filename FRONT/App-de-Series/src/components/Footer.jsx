@@ -2,6 +2,7 @@ import React from "react";
 import "../style/Footer.css";
 import githubIcon from "../Multimedia/github.svg";
 import linkedinIcon from "../Multimedia/linkedin.svg";
+import portfolioIcon from "../Multimedia/portfolio.svg";
 
 const Footer = () => {
     return (
@@ -17,6 +18,9 @@ const Footer = () => {
             <div className="footer-right">
                 <span>Mis redes:</span>
                 <div className="social-icons">
+                    <a href="https://portfolio-ezequiel-qzz0.onrender.com/" target="_blank" rel="noreferrer" title="Mi portfolio">
+                        <img src={portfolioIcon} alt="Portfolio" />
+                    </a>
                     <a href="https://github.com/Ezequiel-247" target="_blank" rel="noreferrer">
                         <img src={githubIcon} alt="GitHub" />
                     </a>

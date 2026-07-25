@@ -90,7 +90,7 @@ const loginUsuario = async (req, res) => {
         // Generar Token
         const token = jwt.sign(
             { id: usuario.id, email: usuario.email },
-            process.env.JWT_SECRET || 'secreto_super_seguro',
+            process.env.JWT_SECRET,
             { expiresIn: '2h' }
         );
 

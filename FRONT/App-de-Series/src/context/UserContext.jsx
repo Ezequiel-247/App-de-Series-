@@ -9,6 +9,7 @@ export const UserProvider = ({ children }) => {
         const storedUser = localStorage.getItem("user");
         return storedUser ? JSON.parse(storedUser) : null;
     });
+    const [token, setToken] = useState(() => localStorage.getItem("token"));
 
     // Sincronizamos localStorage cada vez que cambia el usuario
     useEffect(() => {
@@ -19,18 +20,28 @@ export const UserProvider = ({ children }) => {
         }
     }, [user]);
 
+    useEffect(() => {
+        if (token) {
+        localStorage.setItem("token", token);
+        } else {
+        localStorage.removeItem("token");
+        }
+    }, [token]);
+
     // Función para iniciar sesión
-    const login = (userData) => {
+    const login = (userData, authToken) => {
         setUser(userData);
+        setToken(authToken);
     };
 
     // Función para cerrar sesión
     const logout = () => {
         setUser(null);
+        setToken(null);
     };
 
     return (
-        <UserContext.Provider value={{ user, login, logout }}>
+        <UserContext.Provider value={{ user, token, login, logout }}>
         {children}
         </UserContext.Provider>
     );

@@ -1,14 +1,15 @@
 import { useState, useEffect, useContext } from "react";
 import { UserContext } from "../context/UserContext";
 import { useNavigate } from "react-router-dom";
-import { API_URL } from "../js/config";
-import { asegurarListaPerfiles, guardarPerfilActivo } from "../js/utils";
+import { API_URL, DEFAULT_AVATAR_URL } from "../js/config";
+import { asegurarListaPerfiles, guardarPerfilActivo, getAuthHeaders } from "../js/utils";
 import { ES_DESARROLLO } from "../js/errorMessages";
 
 const usePerfil = () => {
     const { user } = useContext(UserContext);
     const [perfiles, setPerfiles] = useState([]);
     const [error, setError] = useState(null);
+    const [modoEdicion, setModoEdicion] = useState(false);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -36,6 +37,7 @@ const usePerfil = () => {
         try {
             const res = await fetch(`${API_URL}/perfil/${id}`, {
                 method: "DELETE",
+                headers: getAuthHeaders(),
             });
             if (res.ok) {
                 setPerfiles(perfiles.filter((p) => p.id !== id));
@@ -53,16 +55,20 @@ const usePerfil = () => {
     const irAPeliculas = (perfilId) => {
         const perfil = perfiles.find((perfil) => perfil.id === perfilId);
         if (perfil) {
-            guardarPerfilActivo(perfil, perfil.avatar ? perfil.avatar.url : "");
+            guardarPerfilActivo(perfil, perfil.avatar ? perfil.avatar.url : DEFAULT_AVATAR_URL);
             navigate("/inicio");
         }
     };
+
+    const toggleModoEdicion = () => setModoEdicion((m) => !m);
 
     return {
         user,
         perfiles,
         eliminarPerfil,
         irAPeliculas,
+        modoEdicion,
+        toggleModoEdicion,
         error
     };
 };

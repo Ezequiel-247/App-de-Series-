@@ -8,7 +8,7 @@ module.exports = {
         {
             nombre: 'Inception',
             descripcion: 'Un ladrón que roba secretos corporativos a través del uso de la tecnología de compartir sueños.',
-            imagen: 'https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2010-07-16',
@@ -20,7 +20,7 @@ module.exports = {
         {
             nombre: 'Interstellar',
             descripcion: 'Un equipo de exploradores viaja a través de un agujero de gusano en el espacio en un intento de asegurar la supervivencia de la humanidad.',
-            imagen: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2014-11-07',
@@ -32,7 +32,7 @@ module.exports = {
         {
             nombre: 'The Dark Knight',
             descripcion: 'Batman se enfrenta al Joker, una mente criminal que busca sumir a Gotham en la anarquía.',
-            imagen: 'https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/qJ2tW6WMUDux911r6m7haRef0WH.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2008-07-18',
@@ -44,7 +44,7 @@ module.exports = {
         {
             nombre: 'Avengers: Endgame',
             descripcion: 'Los Vengadores restantes deben reunirse para deshacer las acciones de Thanos y restaurar el orden en el universo.',
-            imagen: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/or06FN3Dka5tukK1e9sl16pB3iy.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2019-04-26',
@@ -56,7 +56,7 @@ module.exports = {
         {
             nombre: 'The Matrix',
             descripcion: 'Un hacker aprende de rebeldes misteriosos sobre la verdadera naturaleza de su realidad y su papel en la guerra contra sus controladores.',
-            imagen: 'https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '1999-03-31',
@@ -68,7 +68,7 @@ module.exports = {
         {
             nombre: 'Titanic',
             descripcion: 'Una aristócrata de diecisiete años se enamora de un artista pobre pero amable a bordo del lujoso y desafortunado R.M.S. Titanic.',
-            imagen: 'https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg',
             tipo: 'pelicula',
             esPopular: false,
             fecha_estreno: '1997-12-19',
@@ -92,11 +92,11 @@ module.exports = {
         {
             nombre: 'Frozen',
             descripcion: 'La intrépida optimista Anna se une a Kristoff en un viaje épico para encontrar a su hermana Elsa.',
-            imagen: 'https://upload.wikimedia.org/wikipedia/en/0/05/Frozen_%282013_film%29_poster.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/itAKcobTYGpYT8Phwjd8c9hleTo.jpg',
             tipo: 'pelicula',
             esPopular: false,
             fecha_estreno: '2013-11-27',
-            trailerUrl: 'https://www.youtube.com/watch?v=FmrnYJGQQug',
+            trailerUrl: 'https://www.youtube.com/watch?v=TbQm5doF_Uc',
             generoId: 3,
             createdAt: new Date(),
             updatedAt: new Date()
@@ -104,7 +104,7 @@ module.exports = {
         {
             nombre: 'Toy Story',
             descripcion: 'Un muñeco vaquero se siente amenazado y celoso cuando una nueva figura de acción espacial lo suplanta como el juguete favorito.',
-            imagen: 'https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg',
             tipo: 'pelicula',
             esPopular: false,
             fecha_estreno: '1995-11-22',
@@ -116,7 +116,7 @@ module.exports = {
         {
             nombre: 'Joker',
             descripcion: 'En Gotham City, el comediante con problemas mentales Arthur Fleck es ignorado y maltratado por la sociedad.',
-            imagen: 'https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2019-10-04',
@@ -128,7 +128,7 @@ module.exports = {
         {
             nombre: 'Spider-Man: No Way Home',
             descripcion: 'Con la identidad de Spider-Man revelada, Peter pide ayuda al Doctor Strange.',
-            imagen: 'https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2021-12-17',
@@ -140,7 +140,7 @@ module.exports = {
         {
             nombre: 'Pulp Fiction',
             descripcion: 'Las vidas de dos sicarios de la mafia, un boxeador, la esposa de un gánster y un par de bandidos se entrelazan.',
-            imagen: 'https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg',
             tipo: 'pelicula',
             esPopular: false,
             fecha_estreno: '1994-10-14',
@@ -152,7 +152,7 @@ module.exports = {
         {
             nombre: 'Forrest Gump',
             descripcion: 'Las presidencias de Kennedy y Johnson, la guerra de Vietnam y otros eventos se desarrollan desde la perspectiva de Forrest.',
-            imagen: 'https://image.tmdb.org/t/p/w500/saHP97rTPS5eLmrLQEcANmKrsFl.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/saHP97rTPS5eLmrLQEcANmKrsFl.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '1994-07-06',
@@ -164,7 +164,7 @@ module.exports = {
         {
             nombre: 'Fight Club',
             descripcion: 'Un oficinista insomne y un fabricante de jabón despreocupado forman un club de lucha clandestino.',
-            imagen: 'https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg',
             tipo: 'pelicula',
             esPopular: false,
             fecha_estreno: '1999-10-15',
@@ -176,7 +176,7 @@ module.exports = {
         {
             nombre: 'The Godfather',
             descripcion: 'El patriarca envejecido de una dinastía del crimen organizado transfiere el control de su imperio clandestino a su hijo reacio.',
-            imagen: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/3bhkrj58Vtu7enYsRolD1fZdja1.jpg',
             tipo: 'pelicula',
             esPopular: false,
             fecha_estreno: '1972-03-24',
@@ -188,7 +188,7 @@ module.exports = {
         {
             nombre: 'Star Wars: A New Hope',
             descripcion: 'Luke Skywalker une fuerzas con un caballero Jedi, un piloto engreído, un wookiee y dos droides para salvar la galaxia.',
-            imagen: 'https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '1977-05-25',
@@ -200,7 +200,7 @@ module.exports = {
         {
             nombre: 'Jurassic Park',
             descripcion: 'Un parque temático con dinosaurios clonados sufre un colapso de seguridad.',
-            imagen: 'https://image.tmdb.org/t/p/w500/9i3plLl89DHMz7mahksDaAo7HIS.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/9i3plLl89DHMz7mahksDaAo7HIS.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '1993-06-11',
@@ -212,7 +212,7 @@ module.exports = {
         {
             nombre: 'Gladiator',
             descripcion: 'Un ex general romano se propone vengarse del emperador corrupto que asesinó a su familia y lo envió a la esclavitud.',
-            imagen: 'https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg',
             tipo: 'pelicula',
             esPopular: false,
             fecha_estreno: '2000-05-05',
@@ -224,7 +224,7 @@ module.exports = {
         {
             nombre: 'The Lord of the Rings: The Return of the King',
             descripcion: 'Gandalf y Aragorn lideran el mundo de los hombres contra el ejército de Sauron para distraerlo.',
-            imagen: 'https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2003-12-17',
@@ -236,7 +236,7 @@ module.exports = {
         {
             nombre: 'Harry Potter and the Sorcerer\'s Stone',
             descripcion: 'Un niño huérfano se inscribe en una escuela de magia y hechicería.',
-            imagen: 'https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2001-11-16',
@@ -248,7 +248,7 @@ module.exports = {
         {
             nombre: 'Iron Man',
             descripcion: 'Después de ser retenido cautivo en una cueva afgana, el ingeniero multimillonario Tony Stark crea una armadura única.',
-            imagen: 'https://image.tmdb.org/t/p/w500/78lPtwv72eTNqFW9COBYI0dWDJa.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/78lPtwv72eTNqFW9COBYI0dWDJa.jpg',
             tipo: 'pelicula',
             esPopular: false,
             fecha_estreno: '2008-05-02',
@@ -260,7 +260,7 @@ module.exports = {
         {
             nombre: 'Black Panther',
             descripcion: 'T\'Challa, heredero del reino oculto pero avanzado de Wakanda, debe dar un paso adelante para guiar a su pueblo.',
-            imagen: 'https://image.tmdb.org/t/p/w500/uxzzxijgPIY7slzFvMotPv8wjKA.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/uxzzxijgPIY7slzFvMotPv8wjKA.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2018-02-16',
@@ -272,7 +272,7 @@ module.exports = {
         {
             nombre: 'Coco',
             descripcion: 'El aspirante a músico Miguel se enfrenta a la prohibición ancestral de la música de su familia.',
-            imagen: 'https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2017-10-27',
@@ -284,7 +284,7 @@ module.exports = {
         {
             nombre: 'Up',
             descripcion: 'Carl Fredricksen, de 78 años, viaja a Paradise Falls en su casa equipada con globos.',
-            imagen: 'https://image.tmdb.org/t/p/w500/vpbaStTMt8qqXaEgnOR2EE4DNJk.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/vpbaStTMt8qqXaEgnOR2EE4DNJk.jpg',
             tipo: 'pelicula',
             esPopular: false,
             fecha_estreno: '2009-05-29',
@@ -296,7 +296,7 @@ module.exports = {
         {
             nombre: 'Dune',
             descripcion: 'Adaptación de la novela de ciencia ficción de Frank Herbert sobre el hijo de una familia noble.',
-            imagen: 'https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/d5NXSklXo0qyIYkgV94XAgMIckC.jpg',
             tipo: 'pelicula',
             esPopular: true,
             fecha_estreno: '2021-10-22',
@@ -310,7 +310,7 @@ module.exports = {
         {
             nombre: 'Breaking Bad',
             descripcion: 'Un profesor de química de secundaria diagnosticado con cáncer de pulmón inoperable recurre a la fabricación y venta de metanfetamina.',
-            imagen: 'https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/ggFHVNu6YYI5L9pCfOacjizRGt.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '2008-01-20',
@@ -334,7 +334,7 @@ module.exports = {
         {
             nombre: 'Stranger Things',
             descripcion: 'Cuando un niño desaparece, su madre, un jefe de policía y sus amigos deben enfrentarse a fuerzas aterradoras.',
-            imagen: 'https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '2016-07-15',
@@ -346,7 +346,7 @@ module.exports = {
         {
             nombre: 'The Mandalorian',
             descripcion: 'Los viajes de un cazarrecompensas solitario en los confines de la galaxia.',
-            imagen: 'https://image.tmdb.org/t/p/w500/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '2019-11-12',
@@ -358,7 +358,7 @@ module.exports = {
         {
             nombre: 'The Witcher',
             descripcion: 'Geralt de Rivia, un cazador de monstruos solitario, lucha por encontrar su lugar en un mundo.',
-            imagen: 'https://image.tmdb.org/t/p/w500/7vjaCdMw15FEbXyLQTVa04URsPm.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/7vjaCdMw15FEbXyLQTVa04URsPm.jpg',
             tipo: 'serie',
             esPopular: false,
             fecha_estreno: '2019-12-20',
@@ -370,7 +370,7 @@ module.exports = {
         {
             nombre: 'The Crown',
             descripcion: 'Sigue las rivalidades políticas y el romance del reinado de la reina Isabel II.',
-            imagen: 'https://pics.filmaffinity.com/The_Crown_Serie_de_TV-838357032-large.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/1M876KPjulVwppEpldhdc8V4o68.jpg',
             tipo: 'serie',
             esPopular: false,
             fecha_estreno: '2016-11-04',
@@ -406,7 +406,7 @@ module.exports = {
         {
             nombre: 'Friends',
             descripcion: 'Sigue las vidas personales y profesionales de seis amigos de entre 20 y 30 años que viven en Manhattan.',
-            imagen: 'https://image.tmdb.org/t/p/w500/f496cm9enuEsZkSPzCwnTESEK5s.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/f496cm9enuEsZkSPzCwnTESEK5s.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '1994-09-22',
@@ -430,7 +430,7 @@ module.exports = {
         {
             nombre: 'The Big Bang Theory',
             descripcion: 'Una mujer que se muda a un apartamento al otro lado del pasillo de dos físicos brillantes pero socialmente torpes.',
-            imagen: 'https://image.tmdb.org/t/p/w500/ooBGRQBdbGzBxAVfExiO8r7kloA.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/ooBGRQBdbGzBxAVfExiO8r7kloA.jpg',
             tipo: 'serie',
             esPopular: false,
             fecha_estreno: '2007-09-24',
@@ -466,7 +466,7 @@ module.exports = {
         {
             nombre: 'Peaky Blinders',
             descripcion: 'Una epopeya familiar de gánsteres ambientada en Birmingham, Inglaterra, en 1919.',
-            imagen: 'https://image.tmdb.org/t/p/w500/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '2013-09-12',
@@ -490,7 +490,7 @@ module.exports = {
         {
             nombre: 'Juego del Calamar',
             descripcion: 'Cientos de jugadores con problemas de dinero aceptan una extraña invitación para competir en juegos infantiles.',
-            imagen: 'https://image.tmdb.org/t/p/w500/dDlEmu3EZ0Pgg93K2SVNLCjCSvE.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/dDlEmu3EZ0Pgg93K2SVNLCjCSvE.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '2021-09-17',
@@ -502,7 +502,7 @@ module.exports = {
         {
             nombre: 'La Casa de Papel',
             descripcion: 'Un grupo inusual de ladrones intenta llevar a cabo el robo más perfecto de la historia de España.',
-            imagen: 'https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '2017-05-02',
@@ -514,7 +514,7 @@ module.exports = {
         {
             nombre: 'Narcos',
             descripcion: 'Una crónica de la vida de Pablo Escobar y los cárteles de la droga.',
-            imagen: 'https://es.web.img3.acsta.net/c_310_420/pictures/15/07/29/14/33/086520.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/rTmal9fDbwh5F0waol2hq35U4ah.jpg',
             tipo: 'serie',
             esPopular: false,
             fecha_estreno: '2015-08-28',
@@ -526,7 +526,7 @@ module.exports = {
         {
             nombre: 'Better Call Saul',
             descripcion: 'Las pruebas y tribulaciones del abogado criminalista Jimmy McGill en el tiempo previo a establecer su oficina.',
-            imagen: 'https://image.tmdb.org/t/p/w500/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg',
             tipo: 'serie',
             esPopular: false,
             fecha_estreno: '2015-02-08',
@@ -538,7 +538,7 @@ module.exports = {
         {
             nombre: 'The Boys',
             descripcion: 'Un grupo de vigilantes se propone acabar con los superhéroes corruptos.',
-            imagen: 'https://image.tmdb.org/t/p/w500/stTEycfG9928HYGEISBFaG1ngjM.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/stTEycfG9928HYGEISBFaG1ngjM.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '2019-07-26',
@@ -550,11 +550,11 @@ module.exports = {
         {
             nombre: 'Rick and Morty',
             descripcion: 'Las hazañas de un científico loco y su nieto.',
-            imagen: 'https://image.tmdb.org/t/p/w500/cvhNj9eoRBe5SxjCbQTkh05UP5K.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/cvhNj9eoRBe5SxjCbQTkh05UP5K.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '2013-12-02',
-            trailerUrl: 'https://www.youtube.com/watch?v=HLQ1cK9Edhc',
+            trailerUrl: 'https://www.youtube.com/watch?v=ySYnTO7leqI',
             generoId: 3,
             createdAt: new Date(),
             updatedAt: new Date()
@@ -562,11 +562,11 @@ module.exports = {
         {
             nombre: 'Los Simpson',
             descripcion: 'Las aventuras satíricas de una familia de clase trabajadora en la ciudad inadaptada de Springfield.',
-            imagen: 'https://image.tmdb.org/t/p/w500/vHqeLzMQIf7IPB6rWnx41nFWG5g.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/uWpG7GqfKGQqX4YMAo3nv5OrglV.jpg',
             tipo: 'serie',
             esPopular: false,
             fecha_estreno: '1989-12-17',
-            trailerUrl: 'https://www.youtube.com/watch?v=HR81bcxeEnY',
+            trailerUrl: 'https://www.youtube.com/watch?v=RCnqEOJ_afg',
             generoId: 3,
             createdAt: new Date(),
             updatedAt: new Date()
@@ -574,11 +574,11 @@ module.exports = {
         {
             nombre: 'Avatar: The Last Airbender',
             descripcion: 'En un mundo devastado por la guerra, un niño puede manipular los elementos.',
-            imagen: 'https://m.media-amazon.com/images/I/81ebGZWsmpL._AC_UF1000,1000_QL80_.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/yaGt4GIutpbXHsv48tWceWg6s56.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '2005-02-21',
-            trailerUrl: 'https://www.youtube.com/watch?v=-pdCvr2sQw4',
+            trailerUrl: 'https://www.youtube.com/watch?v=d1EnW4kn1kg',
             generoId: 3,
             createdAt: new Date(),
             updatedAt: new Date()
@@ -586,7 +586,7 @@ module.exports = {
         {
             nombre: 'Arcane',
             descripcion: 'Ambientada en el universo de League of Legends, cuenta la historia de origen de dos campeones icónicos.',
-            imagen: 'https://image.tmdb.org/t/p/w500/fqldf2t8ztc9aiwn3k6mlX3tvRT.jpg',
+            imagen: 'https://image.tmdb.org/t/p/w780/fqldf2t8ztc9aiwn3k6mlX3tvRT.jpg',
             tipo: 'serie',
             esPopular: true,
             fecha_estreno: '2021-11-06',

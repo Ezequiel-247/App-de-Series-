@@ -1,56 +1,74 @@
 import { Link } from "react-router-dom";
 import { usePerfil } from "../hooks/usePerfil";
+import { DEFAULT_AVATAR_URL } from "../js/config";
 import Footer from "./Footer";
 import "../style/Perfil.css";
 
 const Perfil = () => {
-    const { 
-        user, 
-        perfiles, 
-        eliminarPerfil, 
-        irAPeliculas 
+    const {
+        user,
+        perfiles,
+        eliminarPerfil,
+        irAPeliculas,
+        modoEdicion,
+        toggleModoEdicion
     } = usePerfil();
 
     if (!user) {
         return <p>Cargando...</p>;
     }
 
-    return (
-        <div className="page-container">
-        <div className="formulario-container">
-            <div className="formulario">
-            <h1>Bienvenido/a, {user.nombre}</h1>
-            <div className="perfil-lista">
-                {perfiles.map((perfil) => (
-                <div key={perfil.id} className="perfil-item">
-                    <button
-                        onClick={() => irAPeliculas(perfil.id)}
-                        className="perfil-btn"
-                        aria-label={`Entrar como ${perfil.nombre_perfil}`}
-                    >
-                        <img
-                        src={perfil.avatar?.url || "https://via.placeholder.com/100"}
-                        alt=""
-                        className="perfil-avatar"
-                        />
-                        <p className="perfil-nombre">{perfil.nombre_perfil}</p>
-                    </button>
-                    <button onClick={() => eliminarPerfil(perfil.id)} className="btn-eliminar">Eliminar</button>
-                </div>
-                ))}
+    const handleClickPerfil = (perfilId) => {
+        if (modoEdicion) {
+            eliminarPerfil(perfilId);
+        } else {
+            irAPeliculas(perfilId);
+        }
+    };
 
-                {perfiles.length < 3 && (
-                <Link
-                    to="/perfil/nuevo"
-                    className="perfil-agregar"
-                >
-                    <span className="plus-icon">+</span>
-                </Link>
-                )}
+    return (
+        <div className="perfil-page">
+            <div className="perfil-vignette"></div>
+            <div className="perfil-content">
+                <h1 className="perfil-titulo">¿Quién está mirando?</h1>
+                <div className="perfil-lista">
+                    {perfiles.map((perfil) => (
+                        <div key={perfil.id} className="perfil-item">
+                            <button
+                                onClick={() => handleClickPerfil(perfil.id)}
+                                className="perfil-btn"
+                                aria-label={modoEdicion ? `Eliminar ${perfil.nombre_perfil}` : `Entrar como ${perfil.nombre_perfil}`}
+                            >
+                                <div className="perfil-avatar-wrapper">
+                                    <img
+                                        src={perfil.avatar?.url || DEFAULT_AVATAR_URL}
+                                        alt=""
+                                        className="perfil-avatar"
+                                    />
+                                    {modoEdicion && (
+                                        <span className="perfil-avatar-eliminar" aria-hidden="true">✕</span>
+                                    )}
+                                </div>
+                                <p className="perfil-nombre">{perfil.nombre_perfil}</p>
+                            </button>
+                        </div>
+                    ))}
+
+                    {perfiles.length < 3 && !modoEdicion && (
+                        <Link
+                            to="/perfil/nuevo"
+                            className="perfil-agregar"
+                        >
+                            <span className="plus-icon">+</span>
+                        </Link>
+                    )}
+                </div>
+
+                <button className="perfil-administrar" onClick={toggleModoEdicion}>
+                    {modoEdicion ? "Listo" : "Administrar Perfiles"}
+                </button>
             </div>
-            </div>
-        </div>
-        <Footer />
+            <Footer />
         </div>
     );
 };

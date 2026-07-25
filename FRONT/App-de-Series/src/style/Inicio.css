@@ -9,6 +9,12 @@ html {
     min-height: 100vh;
 }
 
+@media (max-width: 768px) {
+    .inicio-page {
+        padding-bottom: 70px; /* Espacio para el bottom-nav fijo (ver Nav.css) */
+    }
+}
+
 img{
     object-fit: cover;
     width: 100%;
@@ -42,7 +48,42 @@ a{
     }
 }
 
+@media (max-width: 768px) {
+    /* En mobile el póster ya cubre el 100% del banner con su propio fade
+       (ver .banner-poster más abajo) — el fondo difuminado y su degradado
+       sobran ahí y solo ensucian la transición limpia que ya existía. */
+    .banner-fondo-blur,
+    .background--banner::after {
+        display: none;
+    }
+}
+
+/* Fondo difuminado: rellena el banner con la misma imagen del póster para que
+   no quede un hueco negro cuando el póster (vertical) no cubre todo el ancho. */
+.banner-fondo-blur {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 20%;
+    filter: blur(40px) brightness(0.5);
+    transform: scale(1.15); /* Esconde el borde difuso contra .background--banner (overflow:hidden) */
+    z-index: 0;
+}
+
+.background--banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to right, rgba(20,20,20,0.55) 0%, transparent 55%),
+        linear-gradient(to bottom, transparent 55%, #141414 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
 .banner{
+    position: relative;
+    z-index: 2; /* Por encima del fondo difuminado y su degradado */
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -105,6 +146,30 @@ a{
         font-size: 1rem;
         -webkit-line-clamp: 3; /* Menos texto en móvil */
     }
+}
+
+.banner-etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.banner-etiqueta-numero {
+    background-color: #e50914;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 2px;
+}
+
+.banner-etiqueta-texto {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e2e2e2;
 }
 
 .imagotipo--info{
@@ -221,8 +286,80 @@ a{
     padding: 10px;
 }
 
+/* --- Explorar por género --- */
+.catalogos--generos {
+    width: 95%;
+    margin-inline: auto;
+}
+
+.catalogos--generos h1 {
+    padding: 10px;
+}
+
+.generos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    padding: 0 10px 10px;
+}
+
+.genero-card {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #1e2020; /* Fallback si el género todavía no tiene contenido */
+    background-size: cover;
+    background-position: center 20%; /* El póster es vertical y el marco es horizontal: prioriza la parte de arriba (caras) sobre el centro exacto */
+    transition: transform 0.3s ease;
+}
+
+.genero-card:hover {
+    transform: scale(1.05);
+    z-index: 5;
+}
+
+.genero-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 100%);
+}
+
+.genero-card-nombre {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    right: 16px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+}
+
+.boton-volver-genero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(109, 109, 110, 0.7);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 8px 18px;
+    margin: 10px 10px 16px;
+    transition: background-color 0.2s ease;
+}
+
+.boton-volver-genero:hover {
+    background-color: rgba(109, 109, 110, 0.4);
+}
+
 /* Corrección para que al navegar a una sección, el título no quede tapado por el Navbar */
-#milista, #peliculas, #series {
+#milista, #peliculas, #series, #generos {
     scroll-margin-top: 100px;
 }
 
@@ -284,6 +421,7 @@ a{
     height: 0;
 }
 .pelicula{
+    position: relative;
     min-width: 200px;
     width: 200px;
     height: 300px; /* Altura fija para uniformidad */
@@ -292,8 +430,59 @@ a{
     flex-shrink: 0;
 }
 
+.pelicula img {
+    border-radius: 6px;
+}
+
 .pelicula:hover {
     transform: scale(1.05);
+    z-index: 5; /* Evita que la tarjeta agrandada quede tapada por sus vecinas */
+}
+
+.badge-popular {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    background-color: #e50914;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+}
+
+.pelicula-play-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.pelicula:hover .pelicula-play-overlay {
+    opacity: 1;
+}
+
+.pelicula-play-icono {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
 }
 
 .resultados-grid {
@@ -416,76 +605,6 @@ a{
 
 .close-trailer:hover {
     color: #E50914;
-}
-
-/* --- MENÚ RESPONSIVE (SIDEBAR HORIZONTAL) --- */
-.mobile-menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 1.8rem;
-    cursor: pointer;
-    z-index: 1002;
-    padding: 10px;
-}
-
-.menu-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background: rgba(0,0,0,0.7);
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-}
-
-.menu-overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.nav-links {
-    display: none;
-}
-
-@media (max-width: 768px) {
-    .mobile-menu-toggle {
-        display: block;
-    }
-
-    /* El menú sale horizontalmente desde la izquierda (Estilo TV/App) */
-    .nav-links {
-        display: flex;
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 100vh;
-        width: 250px;
-        background-color: #000;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 80px 20px 20px 20px;
-        transform: translateX(-100%); /* Oculto a la izquierda */
-        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
-        z-index: 1001;
-        box-shadow: 4px 0 15px rgba(0,0,0,0.5);
-        visibility: hidden; /* Evita que interactúe cuando está cerrado */
-    }
-
-    .nav-links.active {
-        transform: translateX(0); /* Entra horizontalmente */
-        visibility: visible;
-    }
-    
-    .nav-links li {
-        margin-bottom: 20px;
-        width: 100%;
-    }
 }
 
 /* --- Modal de Información --- */

@@ -35,7 +35,7 @@ const useLogin = () => {
                 return;
             }
 
-            login(data.usuario);
+            login(data.usuario, data.token);
 
             if (recordarme) localStorage.setItem("user", JSON.stringify(data.usuario));
 

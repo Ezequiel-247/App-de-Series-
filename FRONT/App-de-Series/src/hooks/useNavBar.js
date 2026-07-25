@@ -1,16 +1,15 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ES_DESARROLLO } from "../js/errorMessages";
-const userDefault = "https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png";
+import { DEFAULT_AVATAR_URL } from "../js/config";
 
 const useNavBar = () => {
     const location = useLocation();
     const navigate = useNavigate();
-    const [avatar, setAvatar] = useState(userDefault);
+    const [avatar, setAvatar] = useState(DEFAULT_AVATAR_URL);
     const [scrolled, setScrolled] = useState(false); 
     const [mostrarBusqueda, setMostrarBusqueda] = useState(false);
     const [busqueda, setBusqueda] = useState("");
-    const [menuAbierto, setMenuAbierto] = useState(false);
     const [seccionPendiente, setSeccionPendiente] = useState(null);
 
     const isGuest = ["/", "/login", "/register"].includes(location.pathname);
@@ -28,7 +27,7 @@ const useNavBar = () => {
                 }
             }
         }
-    }, [isGuest]);
+    }, [isGuest, location.pathname]);
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -56,7 +55,6 @@ const useNavBar = () => {
             top: 0,
             behavior: "smooth"
         });
-        setMenuAbierto(false);
     };
 
     const scrollToSection = (id) => {
@@ -67,7 +65,6 @@ const useNavBar = () => {
             const element = document.getElementById(id);
             if (element) element.scrollIntoView({ behavior: "smooth" });
         }
-        setMenuAbierto(false);
     };
 
     const handleSearch = (e) => {
@@ -80,22 +77,17 @@ const useNavBar = () => {
         }
     };
 
-    const toggleMenu = () => setMenuAbierto(prev => !prev);
-
     return {
         avatar,
         scrolled,
         mostrarBusqueda,
         setMostrarBusqueda,
         busqueda,
-        menuAbierto,
-        setMenuAbierto,
         isGuest,
         isHidden,
         scrollToTop,
         scrollToSection,
-        handleSearch,
-        toggleMenu
+        handleSearch
     };
 };
 

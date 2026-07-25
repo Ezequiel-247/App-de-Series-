@@ -2,10 +2,12 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { API_URL } from "../js/config";
 import { ES_DESARROLLO } from "../js/errorMessages";
-import { getEmbedUrl, getImageUrl, asegurarArray, agregarSinDuplicados, debeMostrarDestacada } from "../js/utils";
+import { getEmbedUrl, getImageUrl, asegurarArray, agregarSinDuplicados, debeMostrarDestacada, getAuthHeaders } from "../js/utils";
 
 export const useInicio = () => {
     const [contenido, setContenido] = useState([]);
+    const [generos, setGeneros] = useState([]);
+    const [generoSeleccionado, setGeneroSeleccionado] = useState(null);
     const [destacada, setDestacada] = useState(null);
     const [miLista, setMiLista] = useState([]);
     const [mostrarIntro, setMostrarIntro] = useState(true);
@@ -71,7 +73,9 @@ export const useInicio = () => {
 
         const fetchMiLista = async () => {
             try {
-                const response = await fetch(`${API_URL}/perfil/${perfil.id}/lista`);
+                const response = await fetch(`${API_URL}/perfil/${perfil.id}/lista`, {
+                    headers: getAuthHeaders(),
+                });
                 if (response.ok) {
                     const data = await response.json();
                     setMiLista(asegurarArray(data));
@@ -81,10 +85,30 @@ export const useInicio = () => {
             }
         };
 
+        const fetchGeneros = async () => {
+            try {
+                const response = await fetch(`${API_URL}/genero`);
+                if (response.ok) {
+                    const data = await response.json();
+                    setGeneros(asegurarArray(data));
+                }
+            } catch (error) {
+                if (ES_DESARROLLO) console.error("Error fetching generos:", error);
+            }
+        };
+
         fetchContenido();
         fetchMiLista();
+        fetchGeneros();
         return () => clearTimeout(timer);
     }, []);
+
+    const seleccionarGenero = (generoId) => {
+        setGeneroSeleccionado(generoId);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const limpiarGenero = () => setGeneroSeleccionado(null);
 
     const agregarAMiLista = async () => {
         setError(null);
@@ -97,7 +121,7 @@ export const useInicio = () => {
         try {
             const response = await fetch(`${API_URL}/perfil/${perfilId}/lista`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", ...getAuthHeaders() },
                 body: JSON.stringify({ contenidoId: destacada.id })
             });
             
@@ -135,6 +159,10 @@ export const useInicio = () => {
 
     return {
         contenido,
+        generos,
+        generoSeleccionado,
+        seleccionarGenero,
+        limpiarGenero,
         destacada,
         setDestacada,
         miLista,

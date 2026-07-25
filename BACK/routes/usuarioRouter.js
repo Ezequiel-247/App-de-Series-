@@ -11,7 +11,7 @@ router.post('/login', usuarioController.loginUsuario);
 router.get('/', verifyToken, usuarioController.verUsuarios);
 router.get('/:usuarioId/perfiles', verPerfiles);
 router.post('/:usuarioId/perfiles', validarPerfil, crearPerfil);
-router.delete('/:id', usuarioController.eliminarUsuario);
+router.delete('/:id', verifyToken, usuarioController.eliminarUsuario);
 
 module.exports = router;
 

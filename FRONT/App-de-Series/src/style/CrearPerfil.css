@@ -19,7 +19,7 @@
 .avatar-grid img {
     width: 80px;
     height: 80px;
-    border-radius: 50%;
+    border-radius: 8px;
     cursor: pointer;
     border: 2px solid transparent;
     transition: border 0.2s;
