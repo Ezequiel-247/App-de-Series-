@@ -1,7 +1,7 @@
-const contenidoSchema = require("./schemas/contenidoSchema");
+const { contenidoSchema, contenidoUpdateSchema } = require("./schemas/contenidoSchema");
 
-const validarContenido = (req, res, next) => {
-    const { error } = contenidoSchema.validate(req.body)
+const crearValidador = (schema) => (req, res, next) => {
+    const { error } = schema.validate(req.body)
     if(error){
         return res.status(400).json({
             message: 'Datos inválidos',
@@ -11,4 +11,7 @@ const validarContenido = (req, res, next) => {
     next()
 };
 
-module.exports = validarContenido;
+module.exports = {
+    validarContenido: crearValidador(contenidoSchema),
+    validarActualizacionContenido: crearValidador(contenidoUpdateSchema)
+};

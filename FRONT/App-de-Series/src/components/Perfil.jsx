@@ -11,7 +11,8 @@ const Perfil = () => {
         eliminarPerfil,
         irAPeliculas,
         modoEdicion,
-        toggleModoEdicion
+        toggleModoEdicion,
+        cerrarSesion
     } = usePerfil();
 
     if (!user) {
@@ -64,9 +65,16 @@ const Perfil = () => {
                     )}
                 </div>
 
-                <button className="perfil-administrar" onClick={toggleModoEdicion}>
-                    {modoEdicion ? "Listo" : "Administrar Perfiles"}
-                </button>
+                <div className="perfil-acciones">
+                    <button className="perfil-administrar" onClick={toggleModoEdicion}>
+                        {modoEdicion ? "Listo" : "Administrar Perfiles"}
+                    </button>
+                    {!modoEdicion && (
+                        <button className="perfil-cerrar-sesion" onClick={cerrarSesion}>
+                            Cerrar sesión
+                        </button>
+                    )}
+                </div>
             </div>
             <Footer />
         </div>

@@ -52,7 +52,7 @@ const Login = () => {
                             checked={recordarme}
                             onChange={(e) => setRecordarme(e.target.checked)}
                         />
-                        <p>Recordarme</p>
+                        <label htmlFor="remember">Recordarme</label>
                     </div>
 
                     <input type="submit" value="Ingresar" />

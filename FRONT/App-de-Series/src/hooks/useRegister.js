@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { API_URL } from "../js/config";
+import { apiFetch } from "../js/api";
 import { esNombreValido, esEmailValido, esContraseñaValida } from "../js/utils";
 import { ES_DESARROLLO } from "../js/errorMessages";
 
@@ -31,23 +31,16 @@ const useRegister = () => {
         }
 
         try {
-            const res = await fetch(`${API_URL}/usuario`, {
+            await apiFetch("/usuario", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ nombre, email, contraseña }),
+                body: { nombre, email, contraseña },
+                auth: false,
             });
-
-            const data = await res.json();
-
-            if (res.status !== 201) {
-                setError(data.error || "Error en el registro");
-                return;
-            }
 
             navigate("/login");
         } catch (err) {
             if (ES_DESARROLLO) console.error(err);
-            setError("Error del servidor");
+            setError(err.status ? err.message : "No se pudo conectar con el servidor");
         }
     };
 

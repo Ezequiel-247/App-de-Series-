@@ -1,5 +1,13 @@
 const {Contenido} = require("../db/models");
 
+const CONTENIDO_NO_ENCONTRADO = "Contenido no encontrado";
+
+// 404 si el contenido no existe, 500 para cualquier otro error
+const responderError = (res, error) => {
+    const status = error.message === CONTENIDO_NO_ENCONTRADO ? 404 : 500;
+    res.status(status).json({ error: error.message });
+};
+
 const crearContenido = async (req,res) => {
     try{
         const contenido = await Contenido.create(req.body)
@@ -31,10 +39,7 @@ const verContenido = async(req,res) =>{
         const contenido = await existeContenido(id)
         res.json(contenido)
     } catch(error){
-        if (error.message === "Contenido no encontrado") {
-            return res.status(404).json({ error: error.message });
-        }
-        res.status(500).json({ error: error.message });
+        responderError(res, error);
     };
 };
 
@@ -45,7 +50,7 @@ const eliminarContenido = async(req,res) => {
         await contenido.destroy()
         res.json({ mensaje: 'contenido eliminado' });
     } catch(error){
-        res.status(500).json({ error: error.message });
+        responderError(res, error);
     };
 };
 
@@ -56,7 +61,7 @@ const actualizarContenido = async (req, res) => {
         await contenido.update(req.body);
         res.json(contenido);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        responderError(res, error);
     }
 };
 
@@ -64,7 +69,7 @@ const existeContenido = async (id) => {
     const contenido = await Contenido.findByPk(id, {
         include: ['episodios'] // Trae los episodios si es una serie
     });
-    if (!contenido) throw new Error("Contenido no encontrado");
+    if (!contenido) throw new Error(CONTENIDO_NO_ENCONTRADO);
     return contenido;
 };
 

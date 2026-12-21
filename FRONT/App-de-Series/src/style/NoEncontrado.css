@@ -1,0 +1,56 @@
+.no-encontrado {
+    position: relative;
+    z-index: 1; /* por encima del oscurecido de body::before */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+}
+
+.no-encontrado-logo {
+    position: absolute;
+    top: 24px;
+    left: 32px;
+}
+
+.no-encontrado-logo img {
+    width: 120px;
+}
+
+.no-encontrado-codigo {
+    font-size: clamp(6rem, 20vw, 11rem);
+    font-weight: 900;
+    line-height: 1;
+    color: transparent;
+    background: linear-gradient(180deg, #ff4d55, #8a0610);
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: 0 0 60px rgba(229, 9, 20, 0.35);
+}
+
+.no-encontrado h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.no-encontrado-texto {
+    max-width: 460px;
+    color: #b3b3b3;
+}
+
+.no-encontrado-boton {
+    margin-top: 10px;
+    padding: 12px 28px;
+    border-radius: 4px;
+    background-color: #e50914;
+    color: #fff;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+.no-encontrado-boton:hover {
+    background-color: #f6121d;
+}

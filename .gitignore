@@ -21,3 +21,6 @@ yarn-error.log*
 
 # Vite cache
 .vite/
+
+# Base de datos local (se crea y se carga sola al arrancar el back)
+*.sqlite

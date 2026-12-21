@@ -83,11 +83,6 @@ const esEmailValido = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 const esContraseñaValida = (contraseña) => contraseña.length >= 8;
 
 // Usado en: usePerfil, useInicio
-const getAuthHeaders = () => {
-    const token = localStorage.getItem("token");
-    return token ? { Authorization: `Bearer ${token}` } : {};
-};
-
 export {
     construirAvatarUrl,
     esNombreValido,
@@ -99,6 +94,5 @@ export {
     agregarSinDuplicados,
     debeMostrarDestacada,
     esEmailValido,
-    esContraseñaValida,
-    getAuthHeaders
+    esContraseñaValida
 }

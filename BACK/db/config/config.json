@@ -3,7 +3,7 @@
     "username": "root",
     "password": null,
     "database": "database_development",
-    "host": "src/datos/tp.sqlite",
+    "storage": "src/datos/tp.sqlite",
     "dialect": "sqlite"
   },
   "test": {

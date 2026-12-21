@@ -59,7 +59,7 @@ nav.nav-guest .logo img {
 }
 
 .nav-guest .nav-links li a:hover {
-    color: #e50914; /* rojo tipo Netflix al pasar el mouse */
+    color: #e50914; /* rojo de marca al pasar el mouse */
     transform: scale(1.05); /* leve efecto de zoom */
 }
 
@@ -259,7 +259,7 @@ img[src*="bell"] {
     }
 
     .bottom-nav button:active {
-        color: #e50914; /* Rojo Netflix al tocar */
+        color: #e50914; /* rojo de marca al tocar */
     }
 
     .bottom-nav-icono {

@@ -37,6 +37,7 @@ describe('Perfiles y "Mi Lista" protegidos con JWT', () => {
     it('crea un perfil para el usuario', async () => {
         const res = await request(app)
             .post(`/usuario/${usuarioId}/perfiles`)
+            .set('Authorization', `Bearer ${token}`)
             .send({ nombre_perfil: 'PerfilTest', avatarId });
 
         expect(res.status).toBe(201);
@@ -93,12 +94,12 @@ describe('Perfiles y "Mi Lista" protegidos con JWT', () => {
         expect(get.body.some((item) => item.id === contenido.id)).toBe(true);
     });
 
-    it('token malformado responde 400 en vez de 500', async () => {
+    it('token malformado responde 401 en vez de 500', async () => {
         const res = await request(app)
             .get(`/perfil/${perfilId}`)
             .set('Authorization', 'Bearer token.invalido.xxx');
 
-        expect(res.status).toBe(400);
+        expect(res.status).toBe(401);
     });
 
     it('DELETE /perfil/:id sin token responde 401', async () => {

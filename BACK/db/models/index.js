@@ -9,6 +9,11 @@ const env = process.env.NODE_ENV || 'development';
 const config = require(__dirname + '/../config/config.json')[env];
 const db = {};
 
+// SQLite no crea carpetas: si la base no está versionada, la carpeta puede no existir
+if (config.storage && config.storage !== ':memory:') {
+  fs.mkdirSync(path.dirname(path.resolve(config.storage)), { recursive: true });
+}
+
 let sequelize;
 if (config.use_env_variable) {
   sequelize = new Sequelize(process.env[config.use_env_variable], config);

@@ -6,6 +6,8 @@ import Register from './components/Register';
 import Perfil from './components/Perfil';
 import CrearPerfil from './components/CrearPerfil';
 import Inicio from './components/Inicio';
+import RutaProtegida from './components/RutaProtegida';
+import NoEncontrado from './components/NoEncontrado';
 
 function App() {
   return (
@@ -15,9 +17,15 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/perfil" element={<Perfil />} /> {/* Lista de perfiles */}
-        <Route path="/perfil/nuevo" element={<CrearPerfil />} /> {/* Crear un nuevo perfil */}
-        <Route path="/inicio" element={<Inicio />} />
+
+        {/* Requieren sesión iniciada */}
+        <Route path="/perfil" element={<RutaProtegida><Perfil /></RutaProtegida>} /> {/* Lista de perfiles */}
+        <Route path="/perfil/nuevo" element={<RutaProtegida><CrearPerfil /></RutaProtegida>} /> {/* Crear un nuevo perfil */}
+
+        {/* Requiere sesión y un perfil elegido */}
+        <Route path="/inicio" element={<RutaProtegida requierePerfil><Inicio /></RutaProtegida>} />
+
+        <Route path="*" element={<NoEncontrado />} />
       </Routes>
     </>
   );

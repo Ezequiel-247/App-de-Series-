@@ -4,7 +4,7 @@ import { useNavBar } from "../hooks/useNavBar";
 import "../style/Nav.css";
 import "../style/Inicio.css";
 
-import netflixLogo from "../Multimedia/netflix.png";
+import logo from "../Multimedia/logo.svg";
 import lupa from "../Multimedia/lupa.svg";
 
 const NavBar = () => {
@@ -29,7 +29,7 @@ const NavBar = () => {
             <nav className="nav-guest">
                 <div className="logo">
                     <Link to="/">
-                        <img src={netflixLogo} alt="Netflix" />
+                        <img src={logo} alt="CineVerse" />
                     </Link>
                 </div>
                 <div className="nav-links">
@@ -47,8 +47,8 @@ const NavBar = () => {
                     <div className="navegacion">
                         <Link to="/inicio">
                             <img
-                                src={netflixLogo}
-                                alt="Logo"
+                                src={logo}
+                                alt="CineVerse"
                                 className="logo"
                                 onClick={scrollToTop}
                             />

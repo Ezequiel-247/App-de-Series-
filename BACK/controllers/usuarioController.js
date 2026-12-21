@@ -1,8 +1,8 @@
-const { where } = require("sequelize");
 const { Usuario } = require("../db/models");
 const bcrypt = require("bcryptjs");
 const { Op } = require("sequelize");
 const jwt = require('jsonwebtoken');
+const { obtenerRol } = require("../utils/roles");
 
 const crearUsuario = async (req, res) => {
     try{
@@ -19,7 +19,10 @@ const crearUsuario = async (req, res) => {
             email,
             contraseña: hashedPassword
         });
-        res.status(201).json(usuario);
+        // Nunca devolver el hash de la contraseña
+        const usuarioSinPassword = usuario.toJSON();
+        delete usuarioSinPassword.contraseña;
+        res.status(201).json(usuarioSinPassword);
     } catch(error) {
         res.status(400).json({ error: error.message });
     };
@@ -65,7 +68,7 @@ const siElUsuarioNoExiste = (error)=> {
 
 const loginUsuario = async (req, res) => {
     try {
-        const { identificador, contraseña } = req.body; // identificador puede ser email o nombre
+        const { identificador, contraseña, recordarme } = req.body; // identificador puede ser email o nombre
         const usuario = await Usuario.findOne({ 
             where: {
                 [Op.or]: [
@@ -84,14 +87,15 @@ const loginUsuario = async (req, res) => {
             return res.status(401).json({ error: "Credenciales incorrectas" });
         }
 
-        const usuarioSinPassword = usuario.toJSON();
+        const rol = obtenerRol(usuario.email);
+        const usuarioSinPassword = { ...usuario.toJSON(), rol };
         delete usuarioSinPassword.contraseña;
 
-        // Generar Token
+        // Generar Token (el rol viaja en el token para que los middlewares no consulten la base)
         const token = jwt.sign(
-            { id: usuario.id, email: usuario.email },
+            { id: usuario.id, email: usuario.email, rol },
             process.env.JWT_SECRET,
-            { expiresIn: '2h' }
+            { expiresIn: recordarme === true ? '7d' : '2h' } // "Recordarme" extiende la sesión
         );
 
         res.header('Authorization', token).json({ message: "Login exitoso", usuario: usuarioSinPassword, token });

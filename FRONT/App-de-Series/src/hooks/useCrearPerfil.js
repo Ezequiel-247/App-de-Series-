@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext } from "react";
-import { UserContext } from "../context/UserContext";
+import { UserContext } from "../context/userContextValue";
 import { useNavigate } from "react-router-dom";
-import { API_URL } from "../js/config";
+import { apiFetch } from "../js/api";
 import { resolverError, ES_DESARROLLO} from "../js/errorMessages";
 import { construirAvatarUrl, esNombreValido, guardarPerfilActivo } from "../js/utils";
 
@@ -17,8 +17,7 @@ const useCrearPerfil = () => {
     useEffect(() => {
         const fetchAvatares = async () => {
             try {
-                const res = await fetch(`${API_URL}/api/avatars`);
-                const data = await res.json();
+                const data = await apiFetch("/api/avatars", { auth: false });
                 setAvatares(data);
             } catch (err) {
                 if (ES_DESARROLLO) console.error("Error al cargar avatares:", err);
@@ -46,31 +45,26 @@ const useCrearPerfil = () => {
         setCargando(true);
 
         try {
-            const res = await fetch(`${API_URL}/usuario/${user.id}/perfiles`, {
+            const data = await apiFetch(`/usuario/${user.id}/perfiles`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ nombre_perfil: nombre, avatarId }),
+                body: { nombre_perfil: nombre, avatarId },
             });
 
-            if (res.ok) {
-                const data = await res.json();
+            if (ES_DESARROLLO) console.log("Perfil creado:", data);
 
-                if (ES_DESARROLLO) console.log("Perfil creado:", data);
+            const avatarSeleccionado = avatares.find((a) => a.id === avatarId);
+            const avatarUrl = construirAvatarUrl(avatarSeleccionado);
+            guardarPerfilActivo(data, avatarUrl);
 
-                const avatarSeleccionado = avatares.find((a) => a.id === avatarId);
-                const avatarUrl = construirAvatarUrl(avatarSeleccionado);
-                guardarPerfilActivo(data, avatarUrl);
-
-                navigate("/inicio");
-
-            } else {
-                const data = await res.json();
-                setError(resolverError(data.error));
-            }
+            navigate("/inicio");
 
         } catch (err) {
-            if (ES_DESARROLLO) console.error("Error de red:", err);
-            setError("Error de conexión. Verificá tu red e intentá de nuevo.");
+            if (err.status) {
+                setError(resolverError(err.message));
+            } else {
+                if (ES_DESARROLLO) console.error("Error de red:", err);
+                setError("Error de conexión. Verificá tu red e intentá de nuevo.");
+            }
 
         } finally {
             setCargando(false);

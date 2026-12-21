@@ -1,5 +1,21 @@
 const { Perfil, Usuario, Avatar, Contenido } = require("../db/models");
 
+// Errores de negocio conocidos -> código HTTP. Cualquier otro error es 500.
+const ERRORES_PERFIL = {
+    "Usuario no encontrado": 404,
+    "Avatar no encontrado": 404,
+    "Perfil no encontrado": 404,
+    "Perfil o Contenido no encontrado": 404,
+    "El nombre debe tener entre 3 y 15 caracteres": 400,
+    "No puede tener más de 3 perfiles": 400,
+    "Ya existe un perfil con ese nombre": 409,
+};
+
+const responderError = (res, error) => {
+    const status = ERRORES_PERFIL[error.message] || 500;
+    res.status(status).json({ error: error.message });
+};
+
 // Crear un perfil para un usuario
 const crearPerfil = async (req, res) => {
     try {
@@ -24,7 +40,7 @@ const crearPerfil = async (req, res) => {
         res.status(201).json(perfil);
 
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        responderError(res, error);
     }
 };
 
@@ -153,7 +169,7 @@ const agregarContenidoLista = async (req, res) => {
         
         res.json({ message: "Agregado a mi lista exitosamente" });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        responderError(res, error);
     }
 };
 
@@ -164,13 +180,13 @@ const eliminarContenidoLista = async (req, res) => {
         const perfil = await Perfil.findByPk(perfilId);
         const contenido = await Contenido.findByPk(contenidoId);
 
-        if (!perfil || !contenido) throw new Error("Datos inválidos");
+        if (!perfil || !contenido) throw new Error("Perfil o Contenido no encontrado");
 
         await perfil.removeContenido(contenido);
         
         res.json({ message: "Eliminado de mi lista" });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        responderError(res, error);
     }
 };
 

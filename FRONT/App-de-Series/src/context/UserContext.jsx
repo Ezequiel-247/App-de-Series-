@@ -1,48 +1,39 @@
-import { createContext, useState, useEffect } from "react";
-
-// Creamos el contexto
-export const UserContext = createContext();
+import { useState, useEffect, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
+import { alExpirarSesion } from "../js/api";
+import { guardarSesion, leerSesion, borrarSesion } from "../js/sesion";
+import { UserContext } from "./userContextValue";
 
 export const UserProvider = ({ children }) => {
-    // Inicializamos el estado desde localStorage
-    const [user, setUser] = useState(() => {
-        const storedUser = localStorage.getItem("user");
-        return storedUser ? JSON.parse(storedUser) : null;
-    });
-    const [token, setToken] = useState(() => localStorage.getItem("token"));
+    const navigate = useNavigate();
+    // Si el token guardado ya venció, arrancamos sin sesión (evita pantallas que fallan en silencio)
+    const [sesion, setSesion] = useState(leerSesion);
 
-    // Sincronizamos localStorage cada vez que cambia el usuario
+    // recordar = true -> la sesión sobrevive a cerrar el navegador ("Recordarme")
+    const login = useCallback((userData, authToken, recordar = false) => {
+        guardarSesion(userData, authToken, recordar);
+        setSesion({ user: userData, token: authToken });
+    }, []);
+
+    const logout = useCallback(() => {
+        borrarSesion();
+        setSesion({ user: null, token: null });
+    }, []);
+
+    // Si la API responde 401 (token vencido o inválido), cerramos sesión y volvemos al login
     useEffect(() => {
-        if (user) {
-        localStorage.setItem("user", JSON.stringify(user));
-        } else {
-        localStorage.removeItem("user");
-        }
-    }, [user]);
-
-    useEffect(() => {
-        if (token) {
-        localStorage.setItem("token", token);
-        } else {
-        localStorage.removeItem("token");
-        }
-    }, [token]);
-
-    // Función para iniciar sesión
-    const login = (userData, authToken) => {
-        setUser(userData);
-        setToken(authToken);
-    };
-
-    // Función para cerrar sesión
-    const logout = () => {
-        setUser(null);
-        setToken(null);
-    };
+        return alExpirarSesion(() => {
+            logout();
+            navigate("/login", {
+                replace: true,
+                state: { mensaje: "Tu sesión expiró. Iniciá sesión de nuevo." },
+            });
+        });
+    }, [logout, navigate]);
 
     return (
-        <UserContext.Provider value={{ user, token, login, logout }}>
-        {children}
+        <UserContext.Provider value={{ user: sesion.user, token: sesion.token, login, logout }}>
+            {children}
         </UserContext.Provider>
     );
 };

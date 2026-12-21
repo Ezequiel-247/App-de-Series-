@@ -13,7 +13,9 @@ const useNavBar = () => {
     const [seccionPendiente, setSeccionPendiente] = useState(null);
 
     const isGuest = ["/", "/login", "/register"].includes(location.pathname);
-    const isHidden = ["/perfil", "/perfil/nuevo"].includes(location.pathname);
+    // En las pantallas de perfiles y en la 404 (cualquier ruta desconocida) no se muestra el NavBar
+    const RUTAS_CON_NAVBAR = ["/", "/login", "/register", "/inicio"];
+    const isHidden = !RUTAS_CON_NAVBAR.includes(location.pathname);
 
     useEffect(() => {
         if (!isGuest) {

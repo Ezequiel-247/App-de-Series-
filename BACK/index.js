@@ -1,26 +1,36 @@
 const app = require('./app');
 const db = require('./db/models');
-const contenidoSeeder = require('./db/seeders/02-contenido'); // Importamos datos para el portfolio
+const seeders = [
+    { modelo: 'Genero', seeder: require('./db/seeders/01-generos') },
+    { modelo: 'Contenido', seeder: require('./db/seeders/02-contenido') },
+    { modelo: 'Avatar', seeder: require('./db/seeders/03-avatares') },
+];
 
 const PORT = process.env.PORT || 3000
+
+// La base SQLite no se versiona: se crea al arrancar. En Render el disco se borra en cada deploy,
+// así que si una tabla de datos base está vacía, se carga su seeder (géneros antes que contenido por la FK).
+const cargarDatosIniciales = async () => {
+    const queryInterface = db.sequelize.getQueryInterface();
+
+    for (const { modelo, seeder } of seeders) {
+        const cantidad = await db[modelo].count();
+        if (cantidad === 0) {
+            console.log(`Tabla ${modelo} vacía: cargando datos iniciales...`);
+            await seeder.up(queryInterface, db.Sequelize);
+        }
+    }
+};
 
 app.listen(PORT, async ()=>{
     console.log(`Aplicación corriendo en el puerto: ${PORT}`)
 
     try {
-        // Usamos force: false para intentar mantener datos, pero si Render reinicia, se recrean las tablas.
         await db.sequelize.sync({ force: false });
         console.log("Base de datos sincronizada correctamente");
 
-        // --- LÓGICA PORTFOLIO: AUTO-CARGA DE DATOS ---
-        // Si la base de datos está vacía (tras un reinicio de Render), cargamos el contenido automáticamente.
-        const cantidadContenidos = await db.Contenido.count();
-        if (cantidadContenidos === 0) {
-            console.log("Base de datos vacía. Cargando películas y series para el Portfolio...");
-            const queryInterface = db.sequelize.getQueryInterface();
-            await contenidoSeeder.up(queryInterface, db.Sequelize);
-            console.log("¡Datos cargados! La app está lista para interactuar.");
-        }
+        await cargarDatosIniciales();
+        console.log("La app está lista para interactuar.");
     } catch (error) {
         console.error("Error al sincronizar la base de datos:", error);
     }

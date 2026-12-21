@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
-import { UserContext } from "../context/UserContext";
-import { useNavigate } from "react-router-dom";
-import { API_URL } from "../js/config";
+import { UserContext } from "../context/userContextValue";
+import { useNavigate, useLocation } from "react-router-dom";
+import { apiFetch } from "../js/api";
 import { ES_DESARROLLO } from "../js/errorMessages";
 import { asegurarListaPerfiles } from "../js/utils";
 
@@ -9,7 +9,9 @@ const useLogin = () => {
     const { login } = useContext(UserContext);
     const [identificador, setIdentificador] = useState("");
     const [contraseña, setContraseña] = useState("");
-    const [error, setError] = useState("");
+    const location = useLocation();
+    // Si venimos de una sesión expirada, mostramos el aviso en el formulario
+    const [error, setError] = useState(location.state?.mensaje || "");
     const [recordarme, setRecordarme] = useState(false);
     const navigate = useNavigate();
 
@@ -22,27 +24,18 @@ const useLogin = () => {
         }
 
         try {
-            const res = await fetch(`${API_URL}/usuario/login`, {
+            const data = await apiFetch("/usuario/login", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ identificador, contraseña }),
+                body: { identificador, contraseña, recordarme },
+                auth: false,
             });
 
-            const data = await res.json();
+            login(data.usuario, data.token, recordarme);
 
-            if (!res.ok) {
-                setError(data.error || "Error en el servidor");
-                return;
-            }
-
-            login(data.usuario, data.token);
-
-            if (recordarme) localStorage.setItem("user", JSON.stringify(data.usuario));
-
-            const perfilesRes = await fetch(
-                `${API_URL}/usuario/${data.usuario.id}/perfiles`
-            );
-            const perfilesData = await perfilesRes.json();
+            // Pasamos el token recién recibido de forma explícita
+            const perfilesData = await apiFetch(`/usuario/${data.usuario.id}/perfiles`, {
+                token: data.token,
+            });
 
             const perfiles = asegurarListaPerfiles(perfilesData);
 
@@ -53,7 +46,8 @@ const useLogin = () => {
             }
         } catch (err) {
             if (ES_DESARROLLO) console.error(err);
-            setError("Error en el servidor");
+            // ApiError trae el mensaje del back (ej: "Credenciales incorrectas"); un error de red no
+            setError(err.status ? err.message : "No se pudo conectar con el servidor");
         }
     };
 

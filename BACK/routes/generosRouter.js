@@ -1,12 +1,17 @@
 const {Router} = require('express');
 const validarGenero = require('../middleware/validarGenero');
+const verifyToken = require('../middleware/auth');
+const { esAdmin } = require('../middleware/autorizacion');
 const router = Router();
 const generoController = require('../controllers/generoController');
 
-router.post('/', validarGenero, generoController.crearGenero);
+// Públicas
 router.get('/', generoController.verGeneros);
 router.get('/:id', generoController.verGenero);
 router.get('/:id/peliculas', generoController.verContenidosPorGenero)
-router.delete('/:id', generoController.eliminarGenero);
+
+// Solo admin
+router.post('/', verifyToken, esAdmin, validarGenero, generoController.crearGenero);
+router.delete('/:id', verifyToken, esAdmin, generoController.eliminarGenero);
 
 module.exports = router;

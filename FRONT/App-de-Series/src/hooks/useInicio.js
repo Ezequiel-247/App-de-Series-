@@ -1,8 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { API_URL } from "../js/config";
+import { DEFAULT_AVATAR_URL } from "../js/config";
+import { apiFetch } from "../js/api";
 import { ES_DESARROLLO } from "../js/errorMessages";
-import { getEmbedUrl, getImageUrl, asegurarArray, agregarSinDuplicados, debeMostrarDestacada, getAuthHeaders } from "../js/utils";
+import { asegurarArray, agregarSinDuplicados, debeMostrarDestacada } from "../js/utils";
+
+const DURACION_AVISO_MS = 3000;
 
 export const useInicio = () => {
     const [contenido, setContenido] = useState([]);
@@ -14,16 +17,13 @@ export const useInicio = () => {
     const [mostrarTrailer, setMostrarTrailer] = useState(false);
     const [mostrarInfo, setMostrarInfo] = useState(false);
     const [perfilNombre, setPerfilNombre] = useState("");
+    const [perfilAvatar, setPerfilAvatar] = useState(DEFAULT_AVATAR_URL);
     const [error, setError] = useState(null);
     const [perfilId, setPerfilId] = useState(null);
     const [mensaje, setMensaje] = useState(null);
 
     const navigate = useNavigate();
     const location = useLocation();
-
-    const listaRef = useRef(null);
-    const peliculasRef = useRef(null);
-    const seriesRef = useRef(null);
 
     const query = new URLSearchParams(location.search);
     const busqueda = query.get("q");
@@ -40,31 +40,27 @@ export const useInicio = () => {
         window.scrollTo(0, 0);
         const perfilStorage = localStorage.getItem("perfilSeleccionado");
 
-        if (!perfilStorage) {
-            navigate("/perfil");
-            return;
-        }
+        if (!perfilStorage) return; // RutaProtegida ya redirige a la selección de perfil
         
         const perfil = JSON.parse(perfilStorage);
         setPerfilNombre(perfil.nombre);
         setPerfilId(perfil.id);
+        if (perfil.avatar) setPerfilAvatar(perfil.avatar);
 
+        // Debe coincidir con la duración total de la animación en Inicio.css (salida a los 3.3s + 0.6s)
         const timer = setTimeout(() => {
             setMostrarIntro(false);
-        }, 3000);
+        }, 3900);
 
         const fetchContenido = async () => {
             try {
-                const response = await fetch(`${API_URL}/contenido`);
-                if (response.ok) {
-                    const data = await response.json();
-                    const arrayData = asegurarArray(data);
-                    setContenido(arrayData);
-                    
-                    if (debeMostrarDestacada(arrayData, busqueda)) {
-                        const random = arrayData[Math.floor(Math.random() * arrayData.length)];
-                        setDestacada(random);
-                    }
+                const data = await apiFetch("/contenido", { auth: false });
+                const arrayData = asegurarArray(data);
+                setContenido(arrayData);
+
+                if (debeMostrarDestacada(arrayData, busqueda)) {
+                    const random = arrayData[Math.floor(Math.random() * arrayData.length)];
+                    setDestacada(random);
                 }
             } catch (error) {
                 if (ES_DESARROLLO) console.error("Error fetching contenido:", error);
@@ -73,13 +69,8 @@ export const useInicio = () => {
 
         const fetchMiLista = async () => {
             try {
-                const response = await fetch(`${API_URL}/perfil/${perfil.id}/lista`, {
-                    headers: getAuthHeaders(),
-                });
-                if (response.ok) {
-                    const data = await response.json();
-                    setMiLista(asegurarArray(data));
-                }
+                const data = await apiFetch(`/perfil/${perfil.id}/lista`);
+                setMiLista(asegurarArray(data));
             } catch (error) {
                 if (ES_DESARROLLO) console.error("Error fetching mi lista:", error);
             }
@@ -87,11 +78,8 @@ export const useInicio = () => {
 
         const fetchGeneros = async () => {
             try {
-                const response = await fetch(`${API_URL}/genero`);
-                if (response.ok) {
-                    const data = await response.json();
-                    setGeneros(asegurarArray(data));
-                }
+                const data = await apiFetch("/genero", { auth: false });
+                setGeneros(asegurarArray(data));
             } catch (error) {
                 if (ES_DESARROLLO) console.error("Error fetching generos:", error);
             }
@@ -101,7 +89,20 @@ export const useInicio = () => {
         fetchMiLista();
         fetchGeneros();
         return () => clearTimeout(timer);
+        // Carga inicial: corre una sola vez al entrar. `busqueda` solo se lee para decidir el destacado
+        // del primer render; los cambios de búsqueda posteriores los maneja el efecto de arriba.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    // Los avisos ("¡Agregado a Mi Lista!" o un error) se ocultan solos
+    useEffect(() => {
+        if (!mensaje && !error) return;
+        const timer = setTimeout(() => {
+            setMensaje(null);
+            setError(null);
+        }, DURACION_AVISO_MS);
+        return () => clearTimeout(timer);
+    }, [mensaje, error]);
 
     const seleccionarGenero = (generoId) => {
         setGeneroSeleccionado(generoId);
@@ -119,43 +120,40 @@ export const useInicio = () => {
         }
 
         try {
-            const response = await fetch(`${API_URL}/perfil/${perfilId}/lista`, {
+            await apiFetch(`/perfil/${perfilId}/lista`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json", ...getAuthHeaders() },
-                body: JSON.stringify({ contenidoId: destacada.id })
+                body: { contenidoId: destacada.id },
             });
-            
-            if (response.ok) {
-                setError(null);
-                setMensaje("¡Agregado a Mi Lista!");
-                setMiLista(agregarSinDuplicados(miLista, destacada));
-            } else {
-                const data = await response.json();
-                setError(data.error);
-            }
+
+            setError(null);
+            setMensaje("¡Agregado a Mi Lista!");
+            setMiLista((lista) => agregarSinDuplicados(lista, destacada));
         } catch (error) {
             if (ES_DESARROLLO) console.error("Error al agregar a la lista:", error);
-            setError("Error de conexión. Inténtalo más tarde.");
+            setError(error.status ? error.message : "Error de conexión. Inténtalo más tarde.");
         }
     };
 
-    const handleSeleccionBusqueda = (item) => {
+    // Selecciona un contenido de cualquier fila/grilla y lo lleva al banner de arriba.
+    // Si venía de una búsqueda o de un género, vuelve al catálogo principal.
+    const verContenido = (item) => {
         setDestacada(item);
-        navigate("/inicio");
+        setGeneroSeleccionado(null);
+        if (busqueda) navigate("/inicio");
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    const handleScroll = (ref, direction) => {
-        if (ref.current) {
-            const { current } = ref;
-            const scrollAmount = window.innerWidth - 100;
-            if (direction === 'left') {
-                current.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-            } else {
-                current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-            }
+    const reproducir = () => {
+        if (destacada?.trailerUrl) {
+            setMostrarTrailer(true);
+        } else {
+            setError("Este título todavía no tiene tráiler disponible.");
         }
     };
+
+    // useCallback: los modales los usan en un listener de teclado (Escape)
+    const cerrarTrailer = useCallback(() => setMostrarTrailer(false), []);
+    const cerrarInfo = useCallback(() => setMostrarInfo(false), []);
 
     return {
         contenido,
@@ -164,23 +162,20 @@ export const useInicio = () => {
         seleccionarGenero,
         limpiarGenero,
         destacada,
-        setDestacada,
         miLista,
         mostrarIntro,
+        saltarIntro: () => setMostrarIntro(false),
         mostrarTrailer,
-        setMostrarTrailer,
+        reproducir,
+        cerrarTrailer,
         mostrarInfo,
-        setMostrarInfo,
+        abrirInfo: () => setMostrarInfo(true),
+        cerrarInfo,
         perfilNombre,
+        perfilAvatar,
         busqueda,
-        listaRef,
-        peliculasRef,
-        seriesRef,
         agregarAMiLista,
-        handleSeleccionBusqueda,
-        getEmbedUrl,
-        getImageUrl,
-        handleScroll,
+        verContenido,
         error,
         mensaje
     };

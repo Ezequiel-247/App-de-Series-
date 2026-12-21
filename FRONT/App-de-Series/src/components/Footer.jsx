@@ -12,6 +12,9 @@ const Footer = () => {
                 <p>
                     Desarrollado por: <strong>Eduardo Ezequiel Ortiz</strong> ®
                 </p>
+                <p className="footer-aviso">
+                    Proyecto educativo sin fines comerciales. No afiliado a ninguna plataforma de streaming.
+                </p>
             </div>
 
             {/* Derecha */}

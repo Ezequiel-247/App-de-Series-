@@ -1,27 +1,24 @@
 import { useState, useEffect, useContext } from "react";
-import { UserContext } from "../context/UserContext";
+import { UserContext } from "../context/userContextValue";
 import { useNavigate } from "react-router-dom";
-import { API_URL, DEFAULT_AVATAR_URL } from "../js/config";
-import { asegurarListaPerfiles, guardarPerfilActivo, getAuthHeaders } from "../js/utils";
+import { DEFAULT_AVATAR_URL } from "../js/config";
+import { apiFetch } from "../js/api";
+import { asegurarListaPerfiles, guardarPerfilActivo } from "../js/utils";
 import { ES_DESARROLLO } from "../js/errorMessages";
 
 const usePerfil = () => {
-    const { user } = useContext(UserContext);
+    const { user, logout } = useContext(UserContext);
     const [perfiles, setPerfiles] = useState([]);
     const [error, setError] = useState(null);
     const [modoEdicion, setModoEdicion] = useState(false);
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!user) {
-            navigate("/login");
-            return;
-        }
+        if (!user) return; // RutaProtegida ya redirige al login
 
         const fetchPerfiles = async () => {
             try {
-                const res = await fetch(`${API_URL}/usuario/${user.id}/perfiles`);
-                const data = await res.json();
+                const data = await apiFetch(`/usuario/${user.id}/perfiles`);
                 const perfilesArray = asegurarListaPerfiles(data);
                 setPerfiles(perfilesArray);
             } catch (err) {
@@ -31,24 +28,15 @@ const usePerfil = () => {
         };
 
         fetchPerfiles();
-    }, [user, navigate]);
+    }, [user]);
 
     const eliminarPerfil = async (id) => {
         try {
-            const res = await fetch(`${API_URL}/perfil/${id}`, {
-                method: "DELETE",
-                headers: getAuthHeaders(),
-            });
-            if (res.ok) {
-                setPerfiles(perfiles.filter((p) => p.id !== id));
-            } else {
-                const data = await res.json();
-                if (ES_DESARROLLO) console.error(data.error);
-                setError(data.error || "Error al eliminar el perfil");
-            }
+            await apiFetch(`/perfil/${id}`, { method: "DELETE" });
+            setPerfiles((actuales) => actuales.filter((p) => p.id !== id));
         } catch (err) {
             if (ES_DESARROLLO) console.error(err);
-            setError("Error en el servidor");
+            setError(err.status ? err.message : "No se pudo conectar con el servidor");
         }
     };
 
@@ -62,6 +50,11 @@ const usePerfil = () => {
 
     const toggleModoEdicion = () => setModoEdicion((m) => !m);
 
+    const cerrarSesion = () => {
+        logout();
+        navigate("/", { replace: true });
+    };
+
     return {
         user,
         perfiles,
@@ -69,6 +62,7 @@ const usePerfil = () => {
         irAPeliculas,
         modoEdicion,
         toggleModoEdicion,
+        cerrarSesion,
         error
     };
 };

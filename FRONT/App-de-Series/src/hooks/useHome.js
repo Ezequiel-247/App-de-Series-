@@ -5,9 +5,9 @@ export const useHome = () => {
 
     const preguntasFrecuentes = [
         {
-            pregunta: "¿Qué es este clon de Netflix?",
+            pregunta: "¿Qué es CineVerse?",
             respuesta:
-                "Es un proyecto personal desarrollado en React con el objetivo de practicar frontend y simular la experiencia de Netflix. La aplicación consume una API propia que diseñé desde cero utilizando Node.js para el backend, con una base de datos SQLite modelada en JavaScript. Implementé rutas, controladores y endpoints REST que permiten manejar el catálogo de películas y series, usuarios y autenticación básica. De esta forma pude trabajar tanto en el diseño de la interfaz como en la integración con una API real construida por mí, aplicando conceptos de fullstack development.",
+                "Es un proyecto personal desarrollado en React con el objetivo de practicar frontend y simular la experiencia de una plataforma de streaming. No está afiliado a ninguna empresa ni servicio comercial. La aplicación consume una API propia que diseñé desde cero utilizando Node.js para el backend, con una base de datos SQLite modelada en JavaScript. Implementé rutas, controladores y endpoints REST que permiten manejar el catálogo de películas y series, usuarios y autenticación básica. De esta forma pude trabajar tanto en el diseño de la interfaz como en la integración con una API real construida por mí, aplicando conceptos de fullstack development.",
         },
         {
             pregunta: "¿Cuánto cuesta?",
