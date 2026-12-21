@@ -41,8 +41,20 @@ const swaggerOptions = {
 };
 
 app.use(express.json())
+// FRONTEND_URL admite una o varias URLs separadas por coma.
+// Se normalizan para tolerar errores comunes al cargarlas en Render: sin "https://" o con "/" al final.
+const normalizarOrigen = (url) => {
+    const limpia = url.trim().replace(/\/+$/, '');
+    return /^https?:\/\//.test(limpia) ? limpia : `https://${limpia}`;
+};
+
+const origenesPermitidos = (process.env.FRONTEND_URL || 'http://localhost:5173')
+    .split(',')
+    .filter((url) => url.trim())
+    .map(normalizarOrigen);
+
 const corsOptions = {
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173'
+    origin: origenesPermitidos.length === 1 ? origenesPermitidos[0] : origenesPermitidos
 };
 
 app.use(cors(corsOptions));

@@ -11,14 +11,14 @@
 </p>
 
 <p align="center">
-  <strong><a href="TU-URL-DE-DEMO">🔗 Ver demo en vivo</a></strong>
+  <strong><a href="https://cineverse-app-j44i.onrender.com">🔗 Ver demo en vivo</a></strong>
 </p>
 
 Aplicación web de catálogo de películas y series con cuentas de usuario, múltiples perfiles, "Mi Lista" y reproducción de tráilers. Desarrollada de punta a punta: **front en React** y **API REST propia en Node.js/Express** con autenticación JWT, roles y tests automatizados.
 
 > ⚠️ **Proyecto educativo sin fines comerciales.** No está afiliado a ninguna plataforma de streaming. Los pósters y tráilers pertenecen a sus respectivos dueños y se usan solo con fines de demostración.
 
-> 💤 La demo está en el plan gratuito de Render: si el servidor estuvo inactivo, la primera carga puede tardar ~30 segundos.
+> 💤 La demo está en el plan gratuito de Render: si el servidor estuvo inactivo, la primera carga puede tardar alrededor de un minuto.
 
 <!-- 🎥 VIDEO DEMO: arrastrá acá el video nuevo (GitHub genera el link al soltarlo en el editor web) -->
 
@@ -26,15 +26,16 @@ Aplicación web de catálogo de películas y series con cuentas de usuario, múl
 
 ## 📸 Capturas
 
-<!-- Reemplazá cada TU-IMAGEN-... por la URL de la captura (arrastrando la imagen al editor de GitHub). -->
+<p align="center">
+  <img src="docs/capturas/inicio.png" width="100%" alt="Inicio con el contenido destacado">
+  <br><em>Inicio: banner con el contenido destacado y explorar por género.</em>
+</p>
 
-| Landing | Login | Selección de perfil |
+| Bienvenida animada | Tráiler integrado | Búsqueda (mobile) |
 | :---: | :---: | :---: |
-| <img src="TU-IMAGEN-LANDING" width="100%"> | <img src="TU-IMAGEN-LOGIN" width="100%"> | <img src="TU-IMAGEN-PERFILES" width="100%"> |
+| <img src="docs/capturas/bienvenida.png" width="100%" alt="Animación de bienvenida al perfil"> | <img src="docs/capturas/trailer.png" width="100%" alt="Tráiler reproduciéndose en un modal"> | <img src="docs/capturas/busqueda-mobile.png" width="80%" alt="Resultados de búsqueda en mobile"> |
 
-| Bienvenida animada | Inicio y catálogo | Mobile |
-| :---: | :---: | :---: |
-| <img src="TU-IMAGEN-INTRO" width="100%"> | <img src="TU-IMAGEN-INICIO" width="100%"> | <img src="TU-IMAGEN-MOBILE" width="60%"> |
+<!-- Pendientes opcionales: login, selección de perfiles y un video corto (se arrastran al editor web de GitHub). -->
 
 ---
 
