@@ -26,7 +26,7 @@ const useRegister = () => {
         }
 
         if (!esContraseñaValida(contraseña)) {
-            setError("La contraseña debe tener al menos 8 caracteres.");
+            setError("La contraseña debe tener entre 8 y 20 caracteres.");
             return;
         }
 

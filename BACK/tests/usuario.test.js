@@ -24,7 +24,15 @@ describe('POST /usuario (registro)', () => {
     it('rechaza contraseña muy corta con 400', async () => {
         const res = await request(app)
             .post('/usuario')
-            .send({ nombre: 'Ana', email: 'corta@test.com', contraseña: '123' });
+            .send({ nombre: 'Ana', email: 'corta@test.com', contraseña: '1234567' }); // 7: una menos del mínimo
+
+        expect(res.status).toBe(400);
+    });
+
+    it('rechaza contraseña de más de 20 caracteres con 400', async () => {
+        const res = await request(app)
+            .post('/usuario')
+            .send({ nombre: 'Ana', email: 'larga@test.com', contraseña: 'a'.repeat(21) });
 
         expect(res.status).toBe(400);
     });

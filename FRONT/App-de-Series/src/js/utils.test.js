@@ -28,9 +28,11 @@ describe("validaciones de formularios", () => {
         expect(esEmailValido(email)).toBe(esperado);
     });
 
-    it("la contraseña necesita al menos 8 caracteres", () => {
+    it("la contraseña debe tener entre 8 y 20 caracteres (igual que el back)", () => {
         expect(esContraseñaValida("1234567")).toBe(false);
         expect(esContraseñaValida("12345678")).toBe(true);
+        expect(esContraseñaValida("a".repeat(20))).toBe(true);
+        expect(esContraseñaValida("a".repeat(21))).toBe(false);
     });
 });
 

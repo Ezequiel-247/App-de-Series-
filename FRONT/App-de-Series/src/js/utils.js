@@ -80,7 +80,8 @@ const debeMostrarDestacada = (data, busqueda) => {
 const esEmailValido = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 // Usado en: useRegister
-const esContraseñaValida = (contraseña) => contraseña.length >= 8;
+// Mismas reglas que el back (usuarioSchema): entre 8 y 20 caracteres
+const esContraseñaValida = (contraseña) => contraseña.length >= 8 && contraseña.length <= 20;
 
 // Usado en: usePerfil, useInicio
 export {
